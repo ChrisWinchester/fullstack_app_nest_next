@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Status {
+  ALIVE
+  DEAD
+  UNKNOWN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNKNOWN
+}
+
+model Character {
+  id          Int     @id @default(autoincrement())
+  image       String
+  name        String
+  status      Status
+  gender      Gender
+  description String
+}
